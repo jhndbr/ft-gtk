@@ -1,0 +1,135 @@
+/* =====================================================================
+   Ryoku Black & Purple Color System for Firefox 161
+   Overrides low-contrast GTK3 inheritance with clean layered surfaces
+   ===================================================================== */
+
+:root {
+  --uc-radius: 8px;
+  --uc-radius-lg: 11px;
+  --uc-radius-pill: 999px;
+  --uc-transition: 140ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Container identity colors (Cascade-inspired) */
+  --uc-identity-blue: #7ed6df;
+  --uc-identity-turquoise: #55e6c1;
+  --uc-identity-green: #b8e994;
+  --uc-identity-yellow: #f7d794;
+  --uc-identity-orange: #f19066;
+  --uc-identity-red: #e06c7a;
+  --uc-identity-pink: #f78fb3;
+  --uc-identity-purple: #b07cc6;
+
+  /* Core Ryoku Dark Palette (matches Sway + GTK + Rekindle) */
+  --uc-bg-frame: #0b0b0d;
+  --uc-bg-chrome: #111015;
+  --uc-bg-surface: #17151d;
+  --uc-bg-elevated: #1f1b28;
+  --uc-bg-active: #272034;
+  --uc-bg-accent-fill: #301934;
+
+  --uc-fg-primary: #ece7f2;
+  --uc-fg-secondary: #a89fb6;
+  --uc-fg-muted: #766e85;
+
+  --uc-border-subtle: #25202e;
+  --uc-border-strong: #3c314c;
+
+  --uc-accent: #b07cc6;
+  --uc-accent-bright: #c89add;
+  --uc-accent-soft: rgba(176, 124, 198, 0.16);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --uc-bg-frame: #f4f3f7;
+    --uc-bg-chrome: #eceaf2;
+    --uc-bg-surface: #ffffff;
+    --uc-bg-elevated: #e5e2ee;
+    --uc-bg-active: #dad5e8;
+    --uc-bg-accent-fill: #ede4f5;
+
+    --uc-fg-primary: #1a1822;
+    --uc-fg-secondary: #4e495c;
+    --uc-fg-muted: #7d778d;
+
+    --uc-border-subtle: #d8d4e2;
+    --uc-border-strong: #bfb8ce;
+
+    --uc-accent: #7c3aed;
+    --uc-accent-bright: #6d28d9;
+    --uc-accent-soft: rgba(124, 58, 237, 0.12);
+  }
+}
+
+/* Map Ryoku tokens onto Firefox's internal chrome variables */
+:root {
+  --lwt-frame: var(--uc-bg-frame) !important;
+  --lwt-accent-color: var(--uc-bg-frame) !important;
+  --lwt-accent-color-inactive: var(--uc-bg-frame) !important;
+  --lwt-text-color: var(--uc-fg-primary) !important;
+  --lwt-tab-text: var(--uc-fg-primary) !important;
+
+  --toolbar-bgcolor: var(--uc-bg-frame) !important;
+  --toolbar-color: var(--uc-fg-primary) !important;
+  --toolbar-field-background-color: var(--uc-bg-surface) !important;
+  --toolbar-field-color: var(--uc-fg-primary) !important;
+  --toolbar-field-border-color: var(--uc-border-subtle) !important;
+  --toolbar-field-focus-background-color: var(--uc-bg-chrome) !important;
+  --toolbar-field-focus-color: var(--uc-fg-primary) !important;
+  --toolbar-field-focus-border-color: var(--uc-accent) !important;
+
+  --lwt-toolbar-field-highlight: var(--uc-bg-accent-fill) !important;
+  --lwt-toolbar-field-highlight-text: var(--uc-fg-primary) !important;
+  --urlbar-popup-url-color: var(--uc-accent-bright) !important;
+  --urlbar-box-bgcolor: var(--uc-bg-elevated) !important;
+  --urlbar-box-text-color: var(--uc-fg-secondary) !important;
+  --urlbar-box-hover-bgcolor: var(--uc-bg-active) !important;
+  --urlbar-box-hover-text-color: var(--uc-fg-primary) !important;
+  --urlbar-box-focus-bgcolor: var(--uc-bg-active) !important;
+  --urlbarView-hover-background: var(--uc-bg-elevated) !important;
+  --urlbarView-highlight-background: var(--uc-bg-active) !important;
+  --urlbarView-highlight-color: var(--uc-fg-primary) !important;
+  --urlbarView-separator-color: var(--uc-border-subtle) !important;
+
+  --toolbarbutton-hover-background: var(--uc-bg-elevated) !important;
+  --toolbarbutton-active-background: var(--uc-bg-active) !important;
+  --toolbarbutton-icon-fill: var(--uc-fg-primary) !important;
+  --toolbarbutton-icon-fill-attention: var(--uc-accent-bright) !important;
+  --toolbarseparator-color: var(--uc-border-subtle) !important;
+  --chrome-content-separator-color: transparent !important;
+
+  --tab-selected-bgcolor: var(--uc-bg-active) !important;
+  --tab-selected-textcolor: var(--uc-fg-primary) !important;
+  --tab-hover-background-color: var(--uc-bg-surface) !important;
+  --tab-attention-icon-color: var(--uc-accent-bright) !important;
+  --lwt-selected-tab-background-color: var(--uc-bg-active) !important;
+
+  --sidebar-background-color: var(--uc-bg-frame) !important;
+  --sidebar-text-color: var(--uc-fg-primary) !important;
+  --sidebar-border-color: var(--uc-border-subtle) !important;
+  --lwt-sidebar-background-color: var(--uc-bg-frame) !important;
+  --lwt-sidebar-text-color: var(--uc-fg-primary) !important;
+
+  --arrowpanel-background: var(--uc-bg-chrome) !important;
+  --arrowpanel-color: var(--uc-fg-primary) !important;
+  --arrowpanel-border-color: var(--uc-border-subtle) !important;
+  --panel-background-color: var(--uc-bg-chrome) !important;
+  --panel-color: var(--uc-fg-primary) !important;
+  --panel-border-color: var(--uc-border-subtle) !important;
+  --panel-separator-color: var(--uc-border-subtle) !important;
+
+  --focus-outline-color: var(--uc-accent) !important;
+  --button-primary-bgcolor: #7e4b96 !important;
+  --button-primary-hover-bgcolor: #945cad !important;
+  --button-primary-active-bgcolor: #a871c2 !important;
+  --button-primary-color: #f8f5fa !important;
+}
+
+.identity-color-blue      { --identity-tab-color: var(--uc-identity-blue) !important;      --identity-icon-color: var(--uc-identity-blue) !important; }
+.identity-color-turquoise { --identity-tab-color: var(--uc-identity-turquoise) !important; --identity-icon-color: var(--uc-identity-turquoise) !important; }
+.identity-color-green     { --identity-tab-color: var(--uc-identity-green) !important;     --identity-icon-color: var(--uc-identity-green) !important; }
+.identity-color-yellow    { --identity-tab-color: var(--uc-identity-yellow) !important;    --identity-icon-color: var(--uc-identity-yellow) !important; }
+.identity-color-orange    { --identity-tab-color: var(--uc-identity-orange) !important;    --identity-icon-color: var(--uc-identity-orange) !important; }
+.identity-color-red       { --identity-tab-color: var(--uc-identity-red) !important;       --identity-icon-color: var(--uc-identity-red) !important; }
+.identity-color-pink      { --identity-tab-color: var(--uc-identity-pink) !important;      --identity-icon-color: var(--uc-identity-pink) !important; }
+.identity-color-purple    { --identity-tab-color: var(--uc-identity-purple) !important;    --identity-icon-color: var(--uc-identity-purple) !important; }

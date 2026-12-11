@@ -1,0 +1,10 @@
+/* =====================================================================
+   Firefox 161 — Modern Ryoku Theme (Cascade + ShyFox Best-of Hybrid)
+   Built for native Vertical Tabs + Sway Wayland + Ryoku Black & Purple
+   ===================================================================== */
+
+@import "includes/ryoku-colors.css";
+@import "includes/layout.css";
+@import "includes/navbar-urlbar.css";
+@import "includes/vertical-tabs.css";
+@import "includes/findbar-panels.css";

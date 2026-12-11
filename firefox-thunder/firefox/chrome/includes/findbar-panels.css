@@ -1,0 +1,99 @@
+/* =====================================================================
+   Floating Findbar (ShyFox), Floating Statuspanel (Cascade) & Menus
+   ===================================================================== */
+
+/* Floating statuspanel (hover URL preview) */
+#statuspanel {
+  margin: 0 0 12px 12px !important;
+}
+
+#statuspanel #statuspanel-label {
+  background-color: var(--uc-bg-chrome) !important;
+  color: var(--uc-fg-secondary) !important;
+  border: 1px solid var(--uc-border-subtle) !important;
+  border-radius: var(--uc-radius) !important;
+  padding: 4px 10px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+  font-size: 12px !important;
+}
+
+/* Floating rounded Findbar (Ctrl+F) — ShyFox-inspired, Firefox 161 safe */
+findbar {
+  position: fixed !important;
+  z-index: 50 !important;
+  bottom: 18px !important;
+  inset-inline-end: 20px !important;
+  width: min(560px, calc(100vw - 80px)) !important;
+  padding: 6px 10px !important;
+  background-color: var(--uc-bg-chrome) !important;
+  color: var(--uc-fg-primary) !important;
+  border: 1px solid var(--uc-border-strong) !important;
+  border-radius: var(--uc-radius-lg) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  transition: opacity var(--uc-transition), transform var(--uc-transition) !important;
+}
+
+findbar[hidden="true"] {
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+  pointer-events: none !important;
+}
+
+findbar .findbar-textbox {
+  background-color: var(--uc-bg-surface) !important;
+  color: var(--uc-fg-primary) !important;
+  border: 1px solid var(--uc-border-subtle) !important;
+  border-radius: var(--uc-radius) !important;
+  padding: 4px 8px !important;
+}
+
+findbar .findbar-textbox:focus {
+  border-color: var(--uc-accent) !important;
+  box-shadow: 0 0 0 2px var(--uc-accent-soft) !important;
+}
+
+findbar .findbar-find-previous,
+findbar .findbar-find-next,
+findbar .findbar-closebutton {
+  border-radius: var(--uc-radius) !important;
+}
+
+/* Context menus, arrow panels & unified extensions popup */
+menupopup {
+  --panel-background: var(--uc-bg-chrome) !important;
+  --panel-color: var(--uc-fg-primary) !important;
+  --panel-border-color: var(--uc-border-subtle) !important;
+  --panel-border-radius: var(--uc-radius-lg) !important;
+}
+
+menupopup menuitem,
+menupopup menu {
+  border-radius: 6px !important;
+  margin-inline: 4px !important;
+  padding-block: 5px !important;
+}
+
+menupopup menuitem:where([_moz-menuactive="true"]:not([disabled="true"])),
+menupopup menu:where([_moz-menuactive="true"]:not([disabled="true"])) {
+  background-color: var(--uc-bg-active) !important;
+  color: var(--uc-fg-primary) !important;
+}
+
+menupopup menuseparator {
+  margin-block: 4px !important;
+  border-color: var(--uc-border-subtle) !important;
+}
+
+panel[type="arrow"] {
+  --arrowpanel-background: var(--uc-bg-chrome) !important;
+  --arrowpanel-border-color: var(--uc-border-subtle) !important;
+  --arrowpanel-border-radius: var(--uc-radius-lg) !important;
+}
+
+.panel-subview-body toolbarbutton.subviewbutton {
+  border-radius: 6px !important;
+}
+
+.panel-subview-body toolbarbutton.subviewbutton:not([disabled]):hover {
+  background-color: var(--uc-bg-elevated) !important;
+}

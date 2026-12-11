@@ -1,0 +1,399 @@
+/* SwayShell × Ryoku Unified Solid Theme for Thunderbird ESR (ryoku-sumi) */
+:host,
+:root,
+:root[lwtheme],
+:root[lwt-tree],
+:root[lwt-default-theme-in-dark-mode],
+body {
+    color-scheme: dark !important;
+
+    --md-primary: #b888c2;
+    --md-on-primary: #000000;
+    --md-primary-container: #141312;
+    --md-on-primary-container: #cdc4ba;
+    --md-secondary: #e2342a;
+    --md-on-secondary: #ffffff;
+    --md-surface: #000000;
+    --md-on-surface: #cdc4ba;
+    --md-on-surface-variant: #a8a097;
+    --md-surface-container-lowest: #000000;
+    --md-surface-container-low: #040404;
+    --md-surface-container: #0b0b0b;
+    --md-surface-container-high: #141312;
+    --md-surface-container-highest: #25202e;
+    --md-outline: #a8a097;
+    --md-outline-variant: #25202e;
+    --md-error: #e2342a;
+
+    /* Override ALL Thunderbird Nebula/Supernova Surface & Gray Scale Tokens */
+    --color-surface-base: #000000 !important;
+    --color-surface-lower: #000000 !important;
+    --color-surface-raised: #0b0b0b !important;
+    --color-surface-subtle: #040404 !important;
+    --color-surface-popout: #040404 !important;
+    --color-surface-border: #25202e !important;
+    --color-surface-border-intense: #3c314c !important;
+    --color-ink-95: #000000 !important;
+    --color-ink-90: #000000 !important;
+    --color-ink-80: #040404 !important;
+    --color-ink-70: #0b0b0b !important;
+    --color-ink-60: #141312 !important;
+    --color-ink-50: #383531 !important;
+    --color-gray-95: #000000 !important;
+    --color-gray-90: #000000 !important;
+    --color-gray-80: #040404 !important;
+    --color-gray-70: #0b0b0b !important;
+    --color-gray-60: #141312 !important;
+    --color-gray-50: #383531 !important;
+    --color-text-base: #cdc4ba !important;
+    --color-text-secondary: #a8a097 !important;
+    --color-text-muted: #a8a097 !important;
+    --color-text-highlight: #b888c2 !important;
+
+    /* Layout Surfaces */
+    --layout-background-0: #000000 !important;
+    --layout-background-1: #040404 !important;
+    --layout-background-2: #0b0b0b !important;
+    --layout-background-3: #141312 !important;
+    --layout-background-4: #383531 !important;
+    --layout-color-0: #cdc4ba !important;
+    --layout-color-1: #cdc4ba !important;
+    --layout-color-2: #a8a097 !important;
+    --layout-color-3: #a8a097 !important;
+    --layout-border-0: rgba(184, 136, 194, 0.14) !important;
+    --layout-border-1: #25202e !important;
+    --layout-border-2: #3c314c !important;
+
+    /* Tree Views, Folder Pane, Thread Pane & Cards */
+    --tree-view-bg: #000000 !important;
+    --tree-view-color: #cdc4ba !important;
+    --tree-view-header-bg: #040404 !important;
+    --tree-view-header-hover-bg: #141312 !important;
+    --tree-view-header-border-color: rgba(184, 136, 194, 0.14) !important;
+    --tree-pane-bg: #000000 !important;
+    --tree-pane-background: #000000 !important;
+    --tree-card-background: #08080a !important;
+    --tree-card-background-hover: #141316 !important;
+    --tree-card-background-selected: rgba(184, 136, 194, 0.14) !important;
+    --tree-card-background-selected-current: rgba(184, 136, 194, 0.18) !important;
+    --tree-card-border: rgba(184, 136, 194, 0.12) !important;
+    --listbox-bg-color: #000000 !important;
+    --listbox-color: #cdc4ba !important;
+    --listbox-hover-bg: #141316 !important;
+    --listbox-selected-bg: rgba(184, 136, 194, 0.16) !important;
+    --listbox-selected-color: #f2ecf5 !important;
+    --listbox-focused-selected-bg: rgba(184, 136, 194, 0.22) !important;
+    --listbox-border-color: rgba(184, 136, 194, 0.14) !important;
+
+    /* Selection & Buttons */
+    --selected-item-color: #b888c2 !important;
+    --selected-item-text-color: #f2ecf5 !important;
+    --color-accent-primary: #b888c2 !important;
+    --focus-outline-color: rgba(184, 136, 194, 0.60) !important;
+    --button-primary-background-color: #7e4b96 !important;
+    --button-primary-text-color: #f8f5fa !important;
+    --button-background-color: #0b0b0d !important;
+    --button-hover-background-color: #16141a !important;
+    --button-active-background-color: #252030 !important;
+    --button-text-color: #cdc4ba !important;
+    --button-border-color: rgba(184, 136, 194, 0.18) !important;
+    --button-border-radius: 8px !important;
+
+    /* Spaces Rail, Tabs, Toolbars & Status Bar */
+    --spaces-bg-color: #000000 !important;
+    --spaces-button-text-color: #a8a097 !important;
+    --spaces-button-active-bg-color: #301934 !important;
+    --spaces-button-active-text-color: #f2ecf5 !important;
+    --spaces-button-badge-bg-color: #e2342a !important;
+    --tabs-toolbar-background-color: #000000 !important;
+    --tab-background-color: #000000 !important;
+    --tab-selected-background-color: #0b0b0b !important;
+    --tab-line-color: #b888c2 !important;
+    --menubar-background-color: #000000 !important;
+    --toolbar-background-color: #040404 !important;
+    --toolbar-text-color: #cdc4ba !important;
+    --toolbar-bgcolor: #040404 !important;
+    --toolbar-color: #cdc4ba !important;
+    --toolbox-background-color: #000000 !important;
+    --unified-toolbar-background: #040404 !important;
+    --lwt-accent-color: #000000 !important;
+    --lwt-accent-color-inactive: #000000 !important;
+    --lwt-text-color: #cdc4ba !important;
+    --statusbar-background-color: #000000 !important;
+    --status-bar-bg: #000000 !important;
+
+    /* Panes, Message Header & Quick Filter */
+    --sidebar-background-color: #000000 !important;
+    --sidebar-text-color: #cdc4ba !important;
+    --sidebar-border-color: #25202e !important;
+    --folder-pane-background: #000000 !important;
+    --folder-pane-bg: #000000 !important;
+    --thread-pane-background: #000000 !important;
+    --thread-pane-bg: #000000 !important;
+    --message-list-bg: #000000 !important;
+    --message-header-background: #040404 !important;
+    --message-header-bg: #040404 !important;
+    --quick-filter-bar-bg: #040404 !important;
+    --splitter-color: rgba(184, 136, 194, 0.14) !important;
+
+    /* Inputs, Search & Menus/Popups */
+    --input-background: #0b0b0d !important;
+    --input-bgcolor: #0b0b0d !important;
+    --input-color: #cdc4ba !important;
+    --input-border-color: #25202e !important;
+    --search-bar-background: #0b0b0d !important;
+    --search-bar-color: #cdc4ba !important;
+    --search-bar-border-color: #25202e !important;
+    --menu-background-color: #0b0b0d !important;
+    --menu-color: #cdc4ba !important;
+    --menu-border-color: rgba(184, 136, 194, 0.22) !important;
+    --menuitem-hover-background-color: rgba(184, 136, 194, 0.22) !important;
+    --panel-background: #0b0b0d !important;
+    --panel-color: #cdc4ba !important;
+    --panel-border-color: rgba(184, 136, 194, 0.22) !important;
+    --panel-border-radius: 8px !important;
+    --arrowpanel-background: #0b0b0d !important;
+    --arrowpanel-color: #cdc4ba !important;
+    --arrowpanel-border-color: rgba(184, 136, 194, 0.22) !important;
+
+    /* Calendar & Today Pane */
+    --viewBackground: #000000 !important;
+    --viewHeaderBackground: #040404 !important;
+    --viewDayBoxBackground: #000000 !important;
+    --viewDayBoxOffBackground: #040404 !important;
+    --viewDayBoxOtherBackground: #040404 !important;
+    --viewTodayBackground: #0b0b0b !important;
+    --viewBorderColor: #25202e !important;
+    --today-pane-bg: #000000 !important;
+    --calendar-view-bg: #000000 !important;
+
+    /* Folder & Account Icon Colors */
+    --folder-color-inbox: #b888c2 !important;
+    --folder-color-folder: #a8a097 !important;
+    --folder-color-sent: #a8a097 !important;
+    --folder-color-draft: #e2342a !important;
+    --folder-color-archive: #a8a097 !important;
+    --folder-color-trash: #e2342a !important;
+    --account-color: #b888c2 !important;
+    --icon-color: #cdc4ba !important;
+    --primary-stroke: #b888c2 !important;
+
+    font-family: "Space Grotesk", "Google Sans", "Inter", "Noto Sans CJK JP", sans-serif !important;
+    scrollbar-color: #2c2536 #000000 !important;
+    scrollbar-width: thin !important;
+}
+
+/* Structural Chrome & Toolbars: Zero Gray Leaks */
+#messengerWindow,
+#navigation-toolbox,
+#tabs-toolbar,
+#toolbar-menubar,
+#tabmail-tabs,
+#spacesToolbar,
+.spaces-toolbar,
+#spacesPinnedButton,
+#status-bar,
+.statusbar,
+#compose-toolbox,
+#MsgHeadersToolbar {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #cdc4ba !important;
+    border-color: rgba(184, 136, 194, 0.14) !important;
+}
+
+#unifiedToolbar,
+#unified-toolbar,
+#unifiedToolbarContent,
+#folderPaneHeaderBar,
+#threadPaneHeaderBar,
+#quick-filter-bar,
+#quickFilterBarContainer,
+#messageHeader,
+.message-header-container,
+#attachmentBar {
+    background-color: #040404 !important;
+    background-image: none !important;
+    color: #cdc4ba !important;
+    border-color: rgba(184, 136, 194, 0.14) !important;
+}
+
+#folderPane,
+#folderTree,
+.folder-pane,
+#threadPane,
+#threadTree,
+.thread-pane,
+#messagePane,
+#singleMessage,
+.message-pane,
+#calendar-panel,
+#today-pane-panel,
+#booksPane,
+#cardsPane,
+#detailsPane {
+    background-color: #000000 !important;
+    color: #cdc4ba !important;
+    border-color: rgba(184, 136, 194, 0.14) !important;
+    scrollbar-width: thin !important;
+}
+
+/* Crisp 1px Hairline Splitters (subtle Rekindle-inspired tone) */
+splitter,
+hr[is="pane-splitter"] {
+    background-color: rgba(184, 136, 194, 0.14) !important;
+    border-color: rgba(184, 136, 194, 0.14) !important;
+}
+
+/* Soft Lavender Selection with Accent Bar (Rekindle-inspired, easier on the eyes) */
+#folderTree li.selected > .container,
+#threadTree tr.selected,
+#threadTree tr[is="thread-card"].selected .card-container,
+.table-layout tr.selected,
+li.selected > .container {
+    background-color: rgba(184, 136, 194, 0.16) !important;
+    color: #f2ecf5 !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(184, 136, 194, 0.42) !important;
+    position: relative !important;
+}
+
+#folderTree li.selected > .container *,
+#threadTree tr.selected *,
+#threadTree tr[is="thread-card"].selected .card-container * {
+    color: #f2ecf5 !important;
+}
+
+#threadTree tr[is="thread-card"].selected .card-container::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 22%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: #b888c2;
+}
+
+#folderTree li > .container {
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+}
+
+#folderTree li > .container,
+#threadTree tr,
+#threadTree tr[is="thread-card"] .card-container {
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+#folderTree li:not(.selected) > .container:hover,
+#threadTree tr:not(.selected):hover,
+#threadTree tr[is="thread-card"]:not(.selected):hover .card-container {
+    background-color: #141316 !important;
+    border-color: rgba(184, 136, 194, 0.24) !important;
+    border-radius: 8px !important;
+}
+
+#threadTree tr[is="thread-card"] .card-container {
+    background-color: #08080a !important;
+    border: 1px solid rgba(184, 136, 194, 0.12) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+#folderTree .folder-count-badge {
+    background-color: rgba(184, 136, 194, 0.20) !important;
+    color: #f2ecf5 !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    padding-inline: 6px !important;
+}
+
+/* Tabs & Spaces Rail */
+.spaces-toolbar button,
+#spacesToolbar button {
+    border-radius: 8px !important;
+    margin-inline: 4px !important;
+    border: 1px solid transparent !important;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+#spacesToolbar .spaces-toolbar-button:not(.current):hover {
+    background-color: #141316 !important;
+}
+
+#spacesToolbar .spaces-toolbar-button.current {
+    background-color: #301934 !important;
+    color: #f2ecf5 !important;
+    border: 1px solid rgba(184, 136, 194, 0.45) !important;
+}
+
+.tabmail-tab {
+    border-radius: 8px !important;
+    background-color: transparent !important;
+    margin-block: 3px !important;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+.tabmail-tab:not([selected="true"]):hover {
+    background-color: #141316 !important;
+}
+
+.tabmail-tab[selected="true"],
+.tabmail-tab .tab-background[selected="true"] {
+    background-color: #141318 !important;
+    color: #f2ecf5 !important;
+    border: 1px solid rgba(184, 136, 194, 0.28) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Quick Filter & Header Action Buttons */
+#quick-filter-bar button[aria-pressed="true"],
+#quick-filter-bar toolbarbutton[checked="true"] {
+    background-color: rgba(184, 136, 194, 0.20) !important;
+    color: #f2ecf5 !important;
+    border-color: rgba(184, 136, 194, 0.45) !important;
+}
+
+/* Menus, Popups & Search Inputs */
+menupopup,
+panel,
+menupopup::part(content),
+panel::part(content) {
+    background-color: #0b0b0d !important;
+    color: #cdc4ba !important;
+    border: 1px solid rgba(184, 136, 194, 0.22) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+menu[_moz-menuactive="true"],
+menuitem[_moz-menuactive="true"] {
+    background-color: rgba(184, 136, 194, 0.22) !important;
+    color: #f2ecf5 !important;
+    border-radius: 6px !important;
+}
+
+input[type="search"],
+global-search-bar,
+.search-box {
+    -moz-appearance: none !important;
+    appearance: none !important;
+    border: 1px solid rgba(184, 136, 194, 0.20) !important;
+    border-radius: 8px !important;
+    background-color: #0b0b0d !important;
+    color: #cdc4ba !important;
+    box-shadow: none !important;
+    transition: border-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+input[type="search"]:focus,
+global-search-bar:focus-within {
+    border-color: #b888c2 !important;
+    box-shadow: 0 0 0 2px rgba(184, 136, 194, 0.18) !important;
+}
+
+.titlebar-buttonbox-container {
+    display: none !important;
+}

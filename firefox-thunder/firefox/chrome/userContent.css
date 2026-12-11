@@ -1,0 +1,119 @@
+/* =====================================================================
+   Firefox 161 — userContent.css (ShyFox + Rekindle inspired Ryoku Theme)
+   Styles about: pages & New Tab with consistent Black & Purple surfaces
+   ===================================================================== */
+
+@-moz-document url-prefix("about:"), url-prefix("chrome:") {
+  :root {
+    --ryoku-bg: #0b0b0d;
+    --ryoku-surface: #121116;
+    --ryoku-elevated: #19171e;
+    --ryoku-active: #252030;
+    --ryoku-border: #2a2430;
+    --ryoku-fg: #ece7f2;
+    --ryoku-muted: #988fa8;
+    --ryoku-accent: #b07cc6;
+    --ryoku-accent-fill: #7e4b96;
+    --ryoku-accent-hover: #945cad;
+    --ryoku-radius: 8px;
+    --ryoku-radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root, panel, dialog, window {
+      --in-content-page-background: var(--ryoku-bg) !important;
+      --in-content-page-color: var(--ryoku-fg) !important;
+      --in-content-box-background: var(--ryoku-surface) !important;
+      --in-content-box-background-odd: #15131b !important;
+      --in-content-box-border-color: var(--ryoku-border) !important;
+      --in-content-border-color: var(--ryoku-border) !important;
+      --in-content-text-color: var(--ryoku-fg) !important;
+      --in-content-deemphasized-text: var(--ryoku-muted) !important;
+
+      --in-content-accent-color: var(--ryoku-accent) !important;
+      --in-content-link-color: var(--ryoku-accent) !important;
+      --color-accent-primary: var(--ryoku-accent) !important;
+      --color-accent-primary-hover: #c89add !important;
+      --color-accent-primary-active: #d9b5eb !important;
+
+      --in-content-primary-button-background: var(--ryoku-accent-fill) !important;
+      --in-content-primary-button-background-hover: var(--ryoku-accent-hover) !important;
+      --in-content-primary-button-background-active: #a871c2 !important;
+      --in-content-primary-button-text-color: #f8f5fa !important;
+      --button-primary-bgcolor: var(--ryoku-accent-fill) !important;
+      --button-primary-hover-bgcolor: var(--ryoku-accent-hover) !important;
+      --button-primary-active-bgcolor: #a871c2 !important;
+
+      --in-content-button-background: var(--ryoku-elevated) !important;
+      --in-content-button-background-hover: var(--ryoku-active) !important;
+      --in-content-button-background-active: #30283d !important;
+      --in-content-item-selected: rgba(176, 124, 198, 0.16) !important;
+      --in-content-item-hover: var(--ryoku-elevated) !important;
+
+      --checkbox-checked-bgcolor: var(--ryoku-accent-fill) !important;
+      --focus-outline-color: var(--ryoku-accent) !important;
+    }
+  }
+
+  /* Rounded modern surfaces on Settings / Add-ons / Config */
+  .card,
+  .dialogBox,
+  .info-box,
+  .category,
+  .addon-detail-contribute,
+  moz-message-bar,
+  panel-list {
+    border-radius: var(--ryoku-radius-lg) !important;
+  }
+
+  button:not([class*="devtools"]):not([class*="tab"]),
+  input:not([type="checkbox"]):not([type="radio"]),
+  search-textbox,
+  menulist {
+    border-radius: var(--ryoku-radius) !important;
+  }
+}
+
+/* New Tab & Home — Sleek frosted glass cards & pill search (ShyFox-inspired) */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --newtab-background-color: #0b0b0d !important;
+      --newtab-background-color-secondary: #14121a !important;
+      --newtab-text-primary-color: #ece7f2 !important;
+      --newtab-primary-action-background: #7e4b96 !important;
+      --newtab-primary-element-text-color: #f8f5fa !important;
+    }
+
+    body {
+      background-color: #0b0b0d !important;
+    }
+  }
+
+  .search-handoff-button {
+    border-radius: 999px !important;
+    border: 1px solid rgba(176, 124, 198, 0.22) !important;
+    backdrop-filter: blur(14px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    transition: border-color 140ms ease, box-shadow 140ms ease !important;
+  }
+
+  .search-wrapper.fake-focus:not(.search.disabled) .search-handoff-button,
+  .search-handoff-button:hover {
+    border-color: #b07cc6 !important;
+    box-shadow: 0 0 0 2px rgba(176, 124, 198, 0.22), 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .top-site-outer,
+  .top-site-inner,
+  .top-site-button,
+  .weatherCard,
+  .customize-menu {
+    border-radius: 12px !important;
+  }
+
+  .customize-menu {
+    backdrop-filter: blur(16px) !important;
+    border-inline-start: 1px solid #2a2430 !important;
+  }
+}

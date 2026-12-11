@@ -1,0 +1,78 @@
+/* =====================================================================
+   Rekindle Local Theme Override — Ryoku Black & Purple (Sway)
+   Scoped to Thunderbird UI & internal pages (never touches email bodies).
+   ===================================================================== */
+
+@-moz-document url-prefix("chrome://"), url-prefix("about:3pane"), url-prefix("about:message"),
+  url-prefix("about:preferences"), url-prefix("about:addressbook"), url-prefix("about:accountsettings") {
+
+  :root {
+    --bb-font: "Google Sans", "Adwaita Sans", "Inter", system-ui, sans-serif !important;
+    --bb-accent: light-dark(#7c3aed, #b07cc6) !important;
+    --bb-accent-soft: color-mix(in srgb, var(--bb-accent) 16%, transparent) !important;
+    --bb-hairline: light-dark(rgba(0, 0, 0, 0.1), rgba(176, 124, 198, 0.14)) !important;
+    --bb-radius: 8px !important;
+
+    /* Surfaces: 0 = message list/content, 1 = chrome/sidebar, 2+ = raised controls */
+    --layout-background-0: light-dark(#ffffff, #0b0b0d) !important;
+    --layout-background-1: light-dark(#f6f6f8, #121116) !important;
+    --layout-background-2: light-dark(#ececef, #19171e) !important;
+    --layout-background-3: light-dark(#e1e1e5, #252030) !important;
+    --layout-background-4: light-dark(#d3d3d8, #30283d) !important;
+
+    --layout-color-0: light-dark(#000000, #f2ecf5) !important;
+    --layout-color-1: light-dark(#1d1d1f, #e6e2ea) !important;
+    --layout-color-2: light-dark(#4a4a4f, #b9b2c4) !important;
+    --layout-color-3: light-dark(#86868b, #857d92) !important;
+
+    --layout-border-0: var(--bb-hairline) !important;
+    --layout-border-1: light-dark(#d9d9de, #2a2430) !important;
+    --layout-border-2: light-dark(#c9c9ce, #3d3347) !important;
+
+    /* Selected / focused accent with readable contrast */
+    --selected-item-color: var(--bb-accent) !important;
+    --selected-item-text-color: #0b0b0d !important;
+    --listbox-focused-selected-bg: light-dark(#7c3aed, #301934) !important;
+    --focus-outline-color: color-mix(in srgb, var(--bb-accent) 60%, transparent) !important;
+
+    /* In-content pages (Settings, Address Book, Account Settings) */
+    --in-content-page-background: light-dark(#f6f6f8, #0b0b0d) !important;
+    --in-content-page-color: light-dark(#1d1d1f, #e6e2ea) !important;
+    --in-content-box-background: light-dark(#ffffff, #121116) !important;
+    --in-content-box-background-odd: light-dark(#fafafb, #16141c) !important;
+    --in-content-box-border-color: light-dark(rgba(0, 0, 0, 0.09), #2a2430) !important;
+    --in-content-border-color: light-dark(rgba(0, 0, 0, 0.09), #2a2430) !important;
+    --in-content-text-color: light-dark(#1d1d1f, #e6e2ea) !important;
+    --in-content-deemphasized-text: light-dark(#86868b, #8e869c) !important;
+    --in-content-accent-color: light-dark(#7c3aed, #b07cc6) !important;
+    --in-content-accent-color-active: light-dark(#6d28d9, #c494d8) !important;
+    --in-content-primary-button-background: light-dark(#7c3aed, #7e4b96) !important;
+    --in-content-primary-button-background-hover: light-dark(#6d28d9, #945cad) !important;
+    --in-content-primary-button-background-active: light-dark(#5b21b6, #a871c2) !important;
+    --in-content-primary-button-text-color: #f8f5fa !important;
+    --in-content-button-background: light-dark(#ececef, #19171e) !important;
+    --in-content-button-background-hover: light-dark(#e1e1e5, #252030) !important;
+    --in-content-button-background-active: light-dark(#d3d3d8, #30283d) !important;
+    --in-content-item-selected: color-mix(in srgb, light-dark(#7c3aed, #b07cc6) 16%, transparent) !important;
+    --in-content-item-selected-text: light-dark(#7c3aed, #d2a8e6) !important;
+    --in-content-item-hover: light-dark(#ececef, #19171e) !important;
+  }
+
+  /* Tiling WM (Sway): hide redundant CSD window buttons */
+  .titlebar-buttonbox-container {
+    display: none !important;
+  }
+
+  /* Cleaner contrast on selected folder / tab / spaces button */
+  #spacesToolbar .spaces-toolbar-button.current {
+    background-color: light-dark(#7c3aed, #301934) !important;
+    color: #f2ecf5 !important;
+    border: 1px solid color-mix(in srgb, var(--bb-accent) 45%, transparent) !important;
+  }
+
+  .tabmail-tab .tab-background[selected="true"] {
+    background-color: var(--layout-background-3) !important;
+    border: 1px solid var(--layout-border-1) !important;
+  }
+
+}

@@ -1,0 +1,239 @@
+/* =====================================================================
+   Joplin 3.8+ — Ryoku Black & Purple Markdown Viewer (userstyle.css)
+   Unified with Firefox 161 & Thunderbird 161
+   ===================================================================== */
+
+:root {
+  --ryoku-bg: #0b0b0d;
+  --ryoku-surface: #121116;
+  --ryoku-elevated: #19171e;
+  --ryoku-active: #272034;
+  --ryoku-border: #25202e;
+  --ryoku-border-strong: #3c314c;
+
+  --ryoku-fg: #ece7f2;
+  --ryoku-fg-secondary: #a89fb6;
+  --ryoku-fg-muted: #766e85;
+  --ryoku-accent: #b07cc6;
+  --ryoku-accent-bright: #c89add;
+  --ryoku-accent-soft: rgba(176, 124, 198, 0.16);
+
+  --ryoku-font: "Google Sans", "Adwaita Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --ryoku-mono: "JetBrainsMono Nerd Font", "Noto Sans Mono", monospace;
+}
+
+html,
+body,
+#rendered-md {
+  font-family: var(--ryoku-font) !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: var(--ryoku-fg) !important;
+  background-color: var(--ryoku-bg) !important;
+}
+
+#rendered-md {
+  padding: 18px 26px !important;
+  max-width: 920px !important;
+}
+
+/* ── Headings ── */
+#rendered-md h1,
+#rendered-md h2,
+#rendered-md h3,
+#rendered-md h4,
+#rendered-md h5,
+#rendered-md h6 {
+  font-family: var(--ryoku-font) !important;
+  font-weight: 700 !important;
+  color: var(--ryoku-fg) !important;
+  line-height: 1.3 !important;
+  margin-top: 1.45em !important;
+  margin-bottom: 0.6em !important;
+}
+
+#rendered-md h1 {
+  font-size: 1.9em !important;
+  color: var(--ryoku-accent-bright) !important;
+  border-bottom: 1px solid var(--ryoku-border-strong) !important;
+  padding-bottom: 8px !important;
+}
+
+#rendered-md h2 {
+  font-size: 1.45em !important;
+  border-bottom: 1px solid var(--ryoku-border) !important;
+  padding-bottom: 6px !important;
+}
+
+#rendered-md h3 {
+  font-size: 1.2em !important;
+  color: var(--ryoku-accent) !important;
+}
+
+/* ── Paragraphs, Links & Highlights ── */
+#rendered-md p {
+  margin-bottom: 1em !important;
+}
+
+#rendered-md a {
+  color: var(--ryoku-accent-bright) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(176, 124, 198, 0.4) !important;
+  transition: color 140ms ease, border-color 140ms ease !important;
+}
+
+#rendered-md a:hover {
+  color: #dfbcf0 !important;
+  border-bottom-color: var(--ryoku-accent-bright) !important;
+}
+
+#rendered-md mark,
+#rendered-md .mark {
+  background-color: rgba(176, 124, 198, 0.25) !important;
+  color: var(--ryoku-fg) !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+}
+
+/* ── Blockquotes ── */
+#rendered-md blockquote {
+  margin: 1.2em 0 !important;
+  padding: 10px 16px !important;
+  background-color: var(--ryoku-surface) !important;
+  border-left: 3px solid var(--ryoku-accent) !important;
+  border-radius: 0 8px 8px 0 !important;
+  color: var(--ryoku-fg-secondary) !important;
+}
+
+#rendered-md blockquote > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ── Inline Code, Kbd & Code Blocks ── */
+#rendered-md code {
+  font-family: var(--ryoku-mono) !important;
+  font-size: 0.88em !important;
+  background-color: var(--ryoku-elevated) !important;
+  color: var(--ryoku-accent-bright) !important;
+  padding: 2px 6px !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--ryoku-border) !important;
+}
+
+#rendered-md pre,
+#rendered-md .joplin-editable > pre {
+  background-color: var(--ryoku-surface) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  overflow-x: auto !important;
+}
+
+#rendered-md pre code {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--ryoku-fg) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+#rendered-md kbd {
+  font-family: var(--ryoku-mono) !important;
+  font-size: 0.85em !important;
+  background-color: var(--ryoku-elevated) !important;
+  color: var(--ryoku-fg) !important;
+  border: 1px solid var(--ryoku-border-strong) !important;
+  border-bottom-width: 2px !important;
+  border-radius: 5px !important;
+  padding: 1px 6px !important;
+}
+
+/* ── Tables ── */
+#rendered-md table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100% !important;
+  margin: 1.4em 0 !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+#rendered-md th {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-accent-bright) !important;
+  font-weight: 600 !important;
+  padding: 9px 14px !important;
+  border-bottom: 1px solid var(--ryoku-border-strong) !important;
+  text-align: left !important;
+}
+
+#rendered-md td {
+  padding: 9px 14px !important;
+  border-bottom: 1px solid var(--ryoku-border) !important;
+}
+
+#rendered-md tr:last-child td {
+  border-bottom: none !important;
+}
+
+#rendered-md tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.018) !important;
+}
+
+/* ── Rules, Lists, Checkboxes & Images ── */
+#rendered-md hr {
+  height: 1px !important;
+  border: none !important;
+  background-color: var(--ryoku-border) !important;
+  margin: 1.8em 0 !important;
+}
+
+#rendered-md ul,
+#rendered-md ol {
+  padding-left: 24px !important;
+  margin-bottom: 1em !important;
+}
+
+#rendered-md li {
+  margin-bottom: 4px !important;
+}
+
+#rendered-md .md-checkbox input[type="checkbox"] {
+  accent-color: var(--ryoku-accent) !important;
+  transform: scale(1.08) !important;
+  margin-right: 6px !important;
+  cursor: pointer !important;
+}
+
+#rendered-md img {
+  max-width: 100% !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--ryoku-border) !important;
+  margin: 10px 0 !important;
+}
+
+/* ── Selection & Scrollbars ── */
+::selection {
+  background-color: rgba(176, 124, 198, 0.3) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 159, 182, 0.22) !important;
+  border-radius: 999px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 124, 198, 0.5) !important;
+}

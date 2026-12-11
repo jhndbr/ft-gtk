@@ -1,0 +1,111 @@
+/* =====================================================================
+   Modern Navigation Bar & URL Bar (Cascade + ShyFox Polish)
+   ===================================================================== */
+
+#nav-bar {
+  min-height: 42px !important;
+  padding: 4px 8px 6px !important;
+  background-color: var(--uc-bg-frame) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Toolbar buttons: soft rounded hover with smooth transition */
+#nav-bar toolbarbutton.toolbarbutton-1 {
+  --toolbarbutton-inner-padding: 6px !important;
+  border-radius: var(--uc-radius) !important;
+  transition: background-color var(--uc-transition), opacity var(--uc-transition) !important;
+}
+
+#nav-bar toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+#nav-bar toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: var(--uc-radius) !important;
+  transition: background-color var(--uc-transition) !important;
+}
+
+/* Clean URL bar container */
+#urlbar-container {
+  --urlbar-container-height: 34px !important;
+  margin-inline: 6px !important;
+}
+
+#urlbar {
+  --urlbar-height: 32px !important;
+  --urlbar-min-height: 32px !important;
+  font-size: 13px !important;
+}
+
+#urlbar-background {
+  background-color: var(--uc-bg-surface) !important;
+  border: 1px solid var(--uc-border-subtle) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition:
+    background-color var(--uc-transition),
+    border-color var(--uc-transition),
+    box-shadow var(--uc-transition) !important;
+}
+
+#urlbar:hover:not([focused="true"]):not([open]) > #urlbar-background {
+  background-color: var(--uc-bg-elevated) !important;
+  border-color: var(--uc-border-strong) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  background-color: var(--uc-bg-chrome) !important;
+  border-color: var(--uc-accent) !important;
+  box-shadow: 0 0 0 2px var(--uc-accent-soft) !important;
+}
+
+#urlbar[open] > #urlbar-background {
+  background-color: var(--uc-bg-chrome) !important;
+  border: 1px solid var(--uc-border-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* URL bar results dropdown */
+.urlbarView {
+  margin-inline: 4px !important;
+}
+
+.urlbarView-body-inner {
+  border-top: 1px solid var(--uc-border-subtle) !important;
+  padding-block: 4px !important;
+}
+
+.urlbarView-row {
+  padding-block: 1px !important;
+}
+
+.urlbarView-row-inner {
+  border-radius: var(--uc-radius) !important;
+  padding-block: 6px !important;
+  transition: background-color var(--uc-transition) !important;
+}
+
+.urlbarView-row:hover > .urlbarView-row-inner {
+  background-color: var(--uc-bg-elevated) !important;
+}
+
+.urlbarView-row[selected] > .urlbarView-row-inner {
+  background-color: var(--uc-bg-active) !important;
+}
+
+/* Remove visual noise inside URL bar */
+#urlbar-go-button,
+#pageActionButton {
+  display: none !important;
+}
+
+#identity-box.extensionPage {
+  opacity: 0.8 !important;
+}
+
+/* Clean urlbar chips/buttons */
+.urlbar-page-action,
+#identity-box[pageproxystate="valid"] > .identity-box-button,
+#tracking-protection-icon-container {
+  border-radius: 6px !important;
+  transition: background-color var(--uc-transition) !important;
+}

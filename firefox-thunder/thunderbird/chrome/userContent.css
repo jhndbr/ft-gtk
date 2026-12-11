@@ -1,0 +1,166 @@
+/* SwayShell × Ryoku Thunderbird Internal Pages & 3-Pane Content (ryoku-sumi) */
+@-moz-document
+    url-prefix("about:3pane"),
+    url-prefix("about:message"),
+    url-prefix("about:preferences"),
+    url-prefix("about:addons"),
+    url-prefix("about:addressbook"),
+    url-prefix("about:accountsettings"),
+    url-prefix("about:config"),
+    url-prefix("about:blank"),
+    url-prefix("chrome://messenger/"),
+    url-prefix("chrome://calendar/") {
+    :root, body {
+        color-scheme: dark !important;
+        --color-surface-base: #000000 !important;
+        --color-surface-lower: #000000 !important;
+        --color-surface-raised: #0b0b0b !important;
+        --color-surface-subtle: #040404 !important;
+        --color-surface-border: #25202e !important;
+        --color-ink-90: #000000 !important;
+        --color-ink-80: #040404 !important;
+        --color-ink-70: #0b0b0b !important;
+        --color-ink-60: #141312 !important;
+        --color-gray-90: #000000 !important;
+        --color-gray-80: #040404 !important;
+        --color-gray-70: #0b0b0b !important;
+        --color-gray-60: #141312 !important;
+
+        --layout-background-0: #000000 !important;
+        --layout-background-1: #040404 !important;
+        --layout-background-2: #0b0b0b !important;
+        --layout-background-3: #141312 !important;
+        --layout-border-0: rgba(184, 136, 194, 0.14) !important;
+        --layout-border-1: #25202e !important;
+        --in-content-page-background: #000000 !important;
+        --in-content-box-background: #0b0b0d !important;
+        --in-content-box-border-color: #25202e !important;
+        --in-content-table-background: #0b0b0d !important;
+        --in-content-button-background: #141316 !important;
+        --in-content-primary-button-background: #7e4b96 !important;
+        --in-content-primary-button-text-color: #f8f5fa !important;
+        --in-content-text-color: #cdc4ba !important;
+        --background-color-canvas: #000000 !important;
+        --background-color-box: #0b0b0d !important;
+        --card-background-color: #08080a !important;
+        --border-color: rgba(184, 136, 194, 0.14) !important;
+        --text-color: #cdc4ba !important;
+
+        --folder-pane-background: #000000 !important;
+        --thread-pane-background: #000000 !important;
+        --message-header-background: #040404 !important;
+        --tree-view-bg: #000000 !important;
+        --tree-pane-background: #000000 !important;
+        --tree-card-background: #08080a !important;
+        --tree-card-background-hover: #141316 !important;
+        --tree-card-background-selected: rgba(184, 136, 194, 0.14) !important;
+        --tree-card-background-selected-current: rgba(184, 136, 194, 0.18) !important;
+        --tree-card-border: rgba(184, 136, 194, 0.12) !important;
+        --selected-item-color: #b888c2 !important;
+        --selected-item-text-color: #f2ecf5 !important;
+        --thread-pane-unread-color: #b888c2 !important;
+
+        background-color: #000000 !important;
+        color: #cdc4ba !important;
+        font-family: "Space Grotesk", "Google Sans", "Inter", "Noto Sans CJK JP", sans-serif !important;
+        scrollbar-color: #2c2536 #000000 !important;
+        scrollbar-width: thin !important;
+    }
+
+    #folderPane, #folderTree, #threadPane, #threadTree,
+    #messagePane, #singleMessage, #accountCentral,
+    #booksPane, #cardsPane, #detailsPane {
+        background-color: #000000 !important;
+        color: #cdc4ba !important;
+        border-color: rgba(184, 136, 194, 0.14) !important;
+        scrollbar-width: thin !important;
+    }
+
+    #folderPaneHeaderBar, #threadPaneHeaderBar,
+    #quick-filter-bar, #messageHeader, .message-header-container,
+    #accountCentralHeader {
+        background-color: #040404 !important;
+        color: #cdc4ba !important;
+        border-color: rgba(184, 136, 194, 0.14) !important;
+    }
+
+    #folderTree li > .container {
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+    }
+
+    #folderTree li > .container,
+    #threadTree tr,
+    #threadTree tr[is="thread-card"] .card-container {
+        transition: background-color 140ms ease, border-color 140ms ease !important;
+    }
+
+    #folderTree li.selected > .container,
+    #threadTree tr.selected,
+    #threadTree tr[is="thread-card"].selected .card-container {
+        background-color: rgba(184, 136, 194, 0.16) !important;
+        color: #f2ecf5 !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(184, 136, 194, 0.42) !important;
+        position: relative !important;
+    }
+
+    #folderTree li.selected > .container *,
+    #threadTree tr.selected *,
+    #threadTree tr[is="thread-card"].selected .card-container * {
+        color: #f2ecf5 !important;
+    }
+
+    #threadTree tr[is="thread-card"].selected .card-container::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block: 22%;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background-color: #b888c2;
+    }
+
+    #folderTree li:not(.selected) > .container:hover,
+    #threadTree tr:not(.selected):hover,
+    #threadTree tr[is="thread-card"]:not(.selected):hover .card-container {
+        background-color: #141316 !important;
+        border-color: rgba(184, 136, 194, 0.24) !important;
+        border-radius: 8px !important;
+    }
+
+    #threadTree tr[is="thread-card"] .card-container {
+        background-color: #08080a !important;
+        border: 1px solid rgba(184, 136, 194, 0.12) !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+    }
+
+    #folderTree .folder-count-badge {
+        background-color: rgba(184, 136, 194, 0.20) !important;
+        color: #f2ecf5 !important;
+        border-radius: 999px !important;
+        font-weight: 600 !important;
+        padding-inline: 6px !important;
+    }
+
+    #quick-filter-bar button[aria-pressed="true"],
+    #quick-filter-bar toolbarbutton[checked="true"] {
+        background-color: rgba(184, 136, 194, 0.20) !important;
+        color: #f2ecf5 !important;
+        border-color: rgba(184, 136, 194, 0.45) !important;
+    }
+
+    /* Unread indicator in lavender accent instead of default green */
+    #threadTree tr[data-properties~="unread"] .subject {
+        color: #b888c2 !important;
+        font-weight: 600 !important;
+    }
+
+    #threadTree tr[data-properties~="unread"] .date,
+    .unread .tree-button-unread {
+        color: #b888c2 !important;
+        fill: #b888c2 !important;
+    }
+}

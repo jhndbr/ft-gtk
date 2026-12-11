@@ -1,0 +1,1190 @@
+/* =====================================================================
+   Joplin 3.8+ — Ryoku Black & Purple Theme (userchrome.css)
+   Unified with Firefox 161 & Thunderbird 161 (Sway Wayland)
+   Covers: Sidebar & nested notebook tree/expand, Note List, Editor
+   (CodeMirror 6/5 + TinyMCE), Tag Bar, Settings, Dialogs, Chat Panel
+   ===================================================================== */
+
+:root {
+  /* ── Ryoku Core Palette (matches Firefox, Thunderbird & GTK) ── */
+  --ryoku-frame: #0b0b0d;
+  --ryoku-chrome: #111015;
+  --ryoku-surface: #17151d;
+  --ryoku-elevated: #1f1b28;
+  --ryoku-active: #272034;
+  --ryoku-accent-fill: #301934;
+
+  --ryoku-fg: #ece7f2;
+  --ryoku-fg-secondary: #a89fb6;
+  --ryoku-fg-muted: #766e85;
+
+  --ryoku-border: #25202e;
+  --ryoku-border-strong: #3c314c;
+
+  --ryoku-accent: #b07cc6;
+  --ryoku-accent-bright: #c89add;
+  --ryoku-accent-btn: #7e4b96;
+  --ryoku-accent-btn-hover: #945cad;
+  --ryoku-accent-soft: rgba(176, 124, 198, 0.16);
+
+  --ryoku-danger: #e06c7a;
+  --ryoku-warn: #d4a853;
+  --ryoku-success: #6fbf8b;
+
+  --ryoku-font: "Google Sans", "Adwaita Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --ryoku-mono: "JetBrainsMono Nerd Font", "Noto Sans Mono", monospace;
+  --ryoku-radius: 8px;
+  --ryoku-radius-sm: 6px;
+  --ryoku-radius-lg: 11px;
+  --ryoku-transition: 140ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Complete Native Joplin 3.8 CSS Variables ── */
+  --joplin-background-color: var(--ryoku-frame) !important;
+  --joplin-background-color2: var(--ryoku-chrome) !important;
+  --joplin-background-color3: var(--ryoku-chrome) !important;
+  --joplin-background-color4: var(--ryoku-surface) !important;
+  --joplin-background-color5: var(--ryoku-accent-btn) !important;
+  --joplin-background-color-hover2: var(--ryoku-surface) !important;
+  --joplin-background-color-hover3: var(--ryoku-elevated) !important;
+  --joplin-background-color-hover5: var(--ryoku-accent-btn-hover) !important;
+  --joplin-background-color-active3: var(--ryoku-active) !important;
+  --joplin-background-color-active5: var(--ryoku-accent) !important;
+  --joplin-raised-background-color: var(--ryoku-surface) !important;
+  --joplin-raised-color: var(--ryoku-fg) !important;
+
+  --joplin-color: var(--ryoku-fg) !important;
+  --joplin-color2: var(--ryoku-fg) !important;
+  --joplin-color3: var(--ryoku-fg-secondary) !important;
+  --joplin-color4: var(--ryoku-accent) !important;
+  --joplin-color5: #f8f5fa !important;
+  --joplin-color-faded: var(--ryoku-fg-muted) !important;
+  --joplin-color-faded2: var(--ryoku-fg-muted) !important;
+  --joplin-color-hover2: var(--ryoku-accent-bright) !important;
+  --joplin-color-active2: var(--ryoku-accent-bright) !important;
+  --joplin-color-correct: var(--ryoku-success) !important;
+  --joplin-color-warn: var(--ryoku-warn) !important;
+  --joplin-color-warn-url: var(--ryoku-accent-bright) !important;
+  --joplin-color-error: var(--ryoku-danger) !important;
+  --joplin-warning-background-color: rgba(212, 168, 83, 0.14) !important;
+
+  --joplin-selected-color: var(--ryoku-active) !important;
+  --joplin-selected-color2: var(--ryoku-active) !important;
+  --joplin-divider-color: var(--ryoku-border) !important;
+  --joplin-border-color4: var(--ryoku-border) !important;
+  --joplin-focus-outline-color: var(--ryoku-accent) !important;
+  --joplin-focus-outline-color-dimmed: var(--ryoku-border-strong) !important;
+  --joplin-url-color: var(--ryoku-accent-bright) !important;
+
+  --joplin-code-background-color: var(--ryoku-surface) !important;
+  --joplin-code-border-color: var(--ryoku-border) !important;
+  --joplin-code-color: var(--ryoku-accent-bright) !important;
+
+  --joplin-search-marker-background-color: var(--ryoku-accent-fill) !important;
+  --joplin-search-marker-color: var(--ryoku-fg) !important;
+
+  --joplin-scrollbar-thumb-color: rgba(168, 159, 182, 0.22) !important;
+  --joplin-scrollbar-thumb-color-hover: rgba(176, 124, 198, 0.48) !important;
+  --joplin-scrollbar-thumb-color2: rgba(168, 159, 182, 0.22) !important;
+  --joplin-scrollbar-thumb-color-hover2: rgba(176, 124, 198, 0.48) !important;
+
+  --joplin-font-family: var(--ryoku-font) !important;
+}
+
+/* ── Global Base & Layout Frames ── */
+html,
+body,
+.rli-root {
+  font-family: var(--ryoku-font) !important;
+  background-color: var(--ryoku-frame) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+.rli-root .resizableLayoutItem {
+  border-color: var(--ryoku-border) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+ * 1. SIDEBAR (Notebooks, Nested Tree, Expand/Collapse, Tags, Sync)
+ * ══════════════════════════════════════════════════════════════ */
+.rli-sideBar,
+div[class*="rli-sideBar"],
+.sidebar,
+.sidebar._scrollbar2 {
+  background-color: var(--ryoku-chrome) !important;
+  color: var(--ryoku-fg) !important;
+  border-color: var(--ryoku-border) !important;
+}
+
+.folder-and-tag-list {
+  background-color: var(--ryoku-chrome) !important;
+}
+
+/* ── Section Headers ("All notes", "Notebooks", "Tags") ── */
+.list-item-wrapper.sidebar-header-container {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 4px 6px 2px 6px !important;
+  padding: 0 58px 0 8px !important;
+  border-radius: var(--ryoku-radius-sm) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--ryoku-border) !important;
+  box-sizing: border-box !important;
+}
+
+.sidebar-header-container > div {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.sidebar-header-container > div:hover {
+  background: transparent !important;
+}
+
+.sidebar-header-container i {
+  color: var(--ryoku-accent) !important;
+  font-size: 13px !important;
+  width: 18px !important;
+  margin-right: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.sidebar-header-container span {
+  color: var(--ryoku-fg-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.7px !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.sidebar-header-container:hover span {
+  color: var(--ryoku-fg) !important;
+}
+
+/* Header Action Buttons (+ New Notebook & Collapse/Expand All) */
+button.sidebar-header-button,
+.items > button.sidebar-header-button {
+  position: absolute !important;
+  top: 4px !important;
+  height: 24px !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--ryoku-radius-sm) !important;
+  background-color: transparent !important;
+  color: var(--ryoku-fg-secondary) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 25 !important;
+  transition: background-color var(--ryoku-transition), color var(--ryoku-transition), border-color var(--ryoku-transition) !important;
+}
+
+button.sidebar-header-button.-newfolder,
+.items > button.sidebar-header-button.-newfolder {
+  right: 8px !important;
+  inset-inline-end: 8px !important;
+}
+
+button.sidebar-header-button.-collapseall,
+.items > button.sidebar-header-button.-collapseall {
+  right: 34px !important;
+  inset-inline-end: 34px !important;
+}
+
+button.sidebar-header-button:hover:not(:disabled) {
+  background-color: var(--ryoku-elevated) !important;
+  border-color: var(--ryoku-border-strong) !important;
+  color: var(--ryoku-accent-bright) !important;
+}
+
+button.sidebar-header-button i {
+  color: inherit !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+button.sidebar-header-button:disabled {
+  opacity: 0.28 !important;
+  cursor: default !important;
+}
+
+/* ── Sidebar Tree Items (Notebooks, Sub-Notebooks, Tags, All Notes, Trash) ──
+ * IMPORTANT: Preserves Joplin's --depth variable so nested notebooks indent cleanly! */
+.list-item-wrapper:not(.sidebar-header-container) {
+  position: relative !important;
+  --absolute-depth: max(var(--depth, 2) - 2, 0);
+  padding-left: calc(8px + (var(--absolute-depth) * 14px)) !important;
+  padding-right: 8px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin: 1px 6px !important;
+  height: 30px !important;
+  border-radius: var(--ryoku-radius) !important;
+  border: 1px solid transparent !important;
+  color: var(--ryoku-fg-secondary) !important;
+  box-sizing: border-box !important;
+  transition:
+    background-color var(--ryoku-transition),
+    border-color var(--ryoku-transition),
+    color var(--ryoku-transition) !important;
+}
+
+/* Subtle vertical tree guide for nested sub-notebooks (level 2+) */
+.list-item-wrapper[data-folder-id]:not(.list-item-depth-1):not(.list-item-depth-0)::after {
+  content: "";
+  position: absolute;
+  left: calc(14px + ((var(--absolute-depth) - 1) * 14px));
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background-color: var(--ryoku-border);
+  pointer-events: none;
+}
+
+.list-item-wrapper.-highlight-on-hover:not(.-selected):hover {
+  background-color: var(--ryoku-surface) !important;
+  border-color: var(--ryoku-border) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+.list-item-wrapper.-selected,
+.list-item-wrapper.selected {
+  background-color: var(--ryoku-active) !important;
+  border-color: var(--ryoku-border-strong) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+/* Lavender left pill on active notebook/tag (matches Firefox vertical tabs) */
+.list-item-wrapper.-selected::before,
+.list-item-wrapper.selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--ryoku-accent);
+}
+
+.list-item-wrapper.-selected-primary {
+  outline: 1px solid var(--ryoku-accent) !important;
+  outline-offset: -1px !important;
+}
+
+.list-item-wrapper .list-item {
+  color: inherit !important;
+  font-size: 13px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.list-item-wrapper.-selected .list-item,
+.list-item-wrapper.selected .list-item {
+  color: var(--ryoku-fg) !important;
+  font-weight: 500 !important;
+}
+
+.list-item-wrapper .list-item .title {
+  color: inherit !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Folder / Tag / Special Icons inside sidebar items */
+.list-item-wrapper .list-item i,
+.list-item-wrapper > i.icon-notes {
+  color: var(--ryoku-fg-muted) !important;
+  transition: color var(--ryoku-transition) !important;
+}
+
+.list-item-wrapper:hover .list-item i,
+.list-item-wrapper:hover > i.icon-notes {
+  color: var(--ryoku-fg-secondary) !important;
+}
+
+.list-item-wrapper.-selected .list-item i,
+.list-item-wrapper.selected .list-item i,
+.list-item-wrapper.-selected > i.icon-notes,
+.list-item-wrapper.selected > i.icon-notes {
+  color: var(--ryoku-accent-bright) !important;
+}
+
+/* ── Notebook Expand / Collapse Chevron (.sidebar-expand-link / .sidebar-expand-icon) ── */
+.sidebar-expand-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  margin-right: 4px !important;
+  border-radius: 5px !important;
+  color: var(--ryoku-fg-muted) !important;
+  opacity: 0.85 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition:
+    background-color var(--ryoku-transition),
+    color var(--ryoku-transition),
+    opacity var(--ryoku-transition) !important;
+}
+
+.sidebar-expand-link:hover {
+  background-color: var(--ryoku-elevated) !important;
+  color: var(--ryoku-accent-bright) !important;
+  opacity: 1 !important;
+}
+
+.list-item-wrapper[aria-expanded="true"] > .sidebar-expand-link {
+  color: var(--ryoku-accent) !important;
+  opacity: 1 !important;
+}
+
+.list-item-wrapper.-selected > .sidebar-expand-link,
+.list-item-wrapper.selected > .sidebar-expand-link {
+  color: var(--ryoku-accent-bright) !important;
+  opacity: 1 !important;
+}
+
+.sidebar-expand-icon {
+  width: 14px !important;
+  max-width: 14px !important;
+  opacity: 1 !important; /* Fixes Joplin's native '0.5px' CSS typo */
+  font-size: 11px !important;
+  color: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform var(--ryoku-transition), color var(--ryoku-transition) !important;
+}
+
+.sidebar-expand-icon:not(.-visible) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Note count badge on right of notebook/tag */
+.note-count-label {
+  margin-left: auto !important;
+  padding-left: 6px !important;
+  font-size: 11px !important;
+  color: var(--ryoku-fg-muted) !important;
+  font-variant-numeric: tabular-nums !important;
+  flex-shrink: 0 !important;
+}
+
+.list-item-wrapper.-selected .note-count-label,
+.list-item-wrapper.selected .note-count-label {
+  color: var(--ryoku-fg-secondary) !important;
+}
+
+/* ── Sync Area (Footer of Sidebar) ── */
+button.sync-report-toggle {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 4px 0 !important;
+  margin: 0 0 4px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--ryoku-fg-muted) !important;
+  cursor: pointer !important;
+  transition: color var(--ryoku-transition) !important;
+}
+
+button.sync-report-toggle:hover {
+  color: var(--ryoku-accent-bright) !important;
+}
+
+#sync-report,
+#sync_report,
+div[class*="StyledSyncReport"] {
+  background-color: var(--ryoku-surface) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius-sm) !important;
+  padding: 6px 8px !important;
+  margin: 0 0 6px 0 !important;
+  color: var(--ryoku-fg-secondary) !important;
+  font-family: var(--ryoku-mono) !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  max-height: 110px !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+button.sidebar-sync-button,
+.sidebar-sync-button {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-fg) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius) !important;
+  padding: 7px 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-weight: 500 !important;
+  font-size: 12.5px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition), color var(--ryoku-transition) !important;
+}
+
+button.sidebar-sync-button:hover {
+  background-color: var(--ryoku-active) !important;
+  border-color: var(--ryoku-accent) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+button.sidebar-sync-button i,
+button.sidebar-sync-button .icon {
+  color: var(--ryoku-accent) !important;
+  margin: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+ * 2. NOTE LIST & CONTROLS (New Note, To-Do, Search, Sort)
+ * ══════════════════════════════════════════════════════════════ */
+.rli-noteList,
+div[class*="rli-noteList"],
+.note-list {
+  background-color: var(--ryoku-chrome) !important;
+  border-color: var(--ryoku-border) !important;
+}
+
+div[role="navigation"] > div:first-child,
+.rli-noteList > div:first-child,
+div.new-note-todo-buttons,
+div.search-and-sort {
+  background-color: var(--ryoku-chrome) !important;
+}
+
+div[role="navigation"] > div:first-child {
+  border-bottom: 1px solid var(--ryoku-border) !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+
+div.new-note-todo-buttons {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+  padding: 2px 2px 6px 2px !important;
+  background: transparent !important;
+}
+
+/* Primary button: New Note */
+button.new-note-button {
+  background-color: var(--ryoku-accent-btn) !important;
+  color: #f8f5fa !important;
+  border: 1px solid rgba(176, 124, 198, 0.35) !important;
+  border-radius: var(--ryoku-radius) !important;
+  padding: 6px 8px !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  cursor: pointer !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition) !important;
+}
+
+button.new-note-button:hover {
+  background-color: var(--ryoku-accent-btn-hover) !important;
+  border-color: var(--ryoku-accent-bright) !important;
+}
+
+button.new-note-button * {
+  color: #f8f5fa !important;
+}
+
+/* Secondary button: New To-Do */
+button.new-todo-button {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-fg) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius) !important;
+  padding: 6px 8px !important;
+  font-weight: 500 !important;
+  font-size: 12.5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  cursor: pointer !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition), color var(--ryoku-transition) !important;
+}
+
+button.new-todo-button:hover {
+  background-color: var(--ryoku-elevated) !important;
+  border-color: var(--ryoku-border-strong) !important;
+  color: var(--ryoku-accent-bright) !important;
+}
+
+button.new-todo-button * {
+  color: inherit !important;
+}
+
+/* Search & Sort row */
+div.search-and-sort {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 2px 2px 2px !important;
+  background: transparent !important;
+}
+
+div.search-bar {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+div.search-input {
+  background-color: var(--ryoku-surface) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius) !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px 7px !important;
+  height: 30px !important;
+  box-sizing: border-box !important;
+  transition: border-color var(--ryoku-transition), box-shadow var(--ryoku-transition), background-color var(--ryoku-transition) !important;
+}
+
+div.search-input:focus-within {
+  background-color: var(--ryoku-frame) !important;
+  border-color: var(--ryoku-accent) !important;
+  box-shadow: 0 0 0 2px var(--ryoku-accent-soft) !important;
+}
+
+div.search-input input,
+div.search-input .field {
+  background: transparent !important;
+  color: var(--ryoku-fg) !important;
+  border: none !important;
+  outline: none !important;
+  font-size: 12.5px !important;
+  width: 100% !important;
+}
+
+div.search-input input::placeholder {
+  color: var(--ryoku-fg-muted) !important;
+}
+
+div.search-input button,
+div.search-input i {
+  background: transparent !important;
+  border: none !important;
+  color: var(--ryoku-fg-muted) !important;
+  cursor: pointer !important;
+}
+
+div.search-input button:hover,
+div.search-input button:hover i {
+  color: var(--ryoku-accent-bright) !important;
+}
+
+button.sort-order-field-button,
+button.sort-order-reverse-button {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-fg-secondary) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  height: 30px !important;
+  min-width: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: background-color var(--ryoku-transition), color var(--ryoku-transition), border-color var(--ryoku-transition) !important;
+}
+
+button.sort-order-field-button {
+  border-right: none !important;
+  border-radius: var(--ryoku-radius) 0 0 var(--ryoku-radius) !important;
+}
+
+button.sort-order-reverse-button {
+  border-radius: 0 var(--ryoku-radius) var(--ryoku-radius) 0 !important;
+}
+
+button.sort-order-field-button:hover,
+button.sort-order-reverse-button:hover {
+  background-color: var(--ryoku-elevated) !important;
+  color: var(--ryoku-accent-bright) !important;
+  border-color: var(--ryoku-border-strong) !important;
+}
+
+/* Note list items */
+.note-list > .notes {
+  background-color: transparent !important;
+  padding: 4px 6px !important;
+}
+
+.note-list-header {
+  background-color: var(--ryoku-chrome) !important;
+  border-bottom: 1px solid var(--ryoku-border) !important;
+}
+
+.note-list-header > .item {
+  color: var(--ryoku-fg-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+}
+
+.note-list-item:before {
+  display: none !important;
+}
+
+.note-list-item-wrapper {
+  margin: 2px 0 !important;
+  border-radius: var(--ryoku-radius) !important;
+}
+
+.note-list-item > .content,
+.note-list-item > .row {
+  position: relative !important;
+  border-radius: var(--ryoku-radius) !important;
+  padding: 6px 10px !important;
+  border: 1px solid transparent !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition) !important;
+  box-sizing: border-box !important;
+}
+
+.note-list-item:hover > .content,
+.note-list-item:hover > .row,
+.note-list-item.-focus-visible > .content,
+.note-list-item.-focus-visible > .row {
+  background-color: var(--ryoku-surface) !important;
+  border-color: var(--ryoku-border) !important;
+}
+
+.note-list-item > .content.-selected,
+.note-list-item > .row.-selected,
+.note-list-item-wrapper[aria-selected="true"] > .note-list-item > .content,
+.note-list-item-wrapper[aria-selected="true"] > .note-list-item > .row {
+  background-color: var(--ryoku-active) !important;
+  border-color: var(--ryoku-border-strong) !important;
+  border-left: 3px solid var(--ryoku-accent) !important;
+}
+
+.note-list-item .title,
+.note-list-item .title span,
+.note-list-item .item[data-name="note.title"] .content {
+  font-family: var(--ryoku-font) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  color: var(--ryoku-fg) !important;
+}
+
+.note-list-item > .content.-completed .title,
+.note-list-item > .row.-completed {
+  opacity: 0.45 !important;
+  text-decoration: line-through !important;
+}
+
+.note-list-item .item[data-name*="time"] {
+  color: var(--ryoku-fg-muted) !important;
+  font-size: 11px !important;
+}
+
+.note-list-item input[type="checkbox"] {
+  accent-color: var(--ryoku-accent) !important;
+  cursor: pointer !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+ * 3. EDITOR AREA (Title, Toolbars, CodeMirror 6/5, TinyMCE, Tags)
+ * ══════════════════════════════════════════════════════════════ */
+.rli-editor,
+div[class*="rli-editor"],
+.note-editor-wrapper {
+  background-color: var(--ryoku-frame) !important;
+}
+
+/* Note title header */
+div.note-title-wrapper {
+  background-color: var(--ryoku-chrome) !important;
+  border-bottom: 1px solid var(--ryoku-border) !important;
+  padding: 6px 14px !important;
+  box-sizing: border-box !important;
+}
+
+input.title-input {
+  background-color: transparent !important;
+  color: var(--ryoku-fg) !important;
+  font-family: var(--ryoku-font) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 4px 0 !important;
+  outline: none !important;
+  transition: border-color var(--ryoku-transition) !important;
+}
+
+input.title-input:focus {
+  border-bottom-color: var(--ryoku-accent) !important;
+}
+
+input.title-input::placeholder {
+  color: var(--ryoku-fg-muted) !important;
+}
+
+div.note-title-info-group,
+div.note-title-info-group > div {
+  background-color: var(--ryoku-chrome) !important;
+}
+
+.updated-time-label {
+  color: var(--ryoku-fg-muted) !important;
+  font-size: 11.5px !important;
+}
+
+/* Markdown & Note Toolbars */
+#CodeMirrorToolbar,
+div.editor-toolbar,
+.rli-editor .editor-toolbar {
+  background-color: var(--ryoku-chrome) !important;
+  border-bottom: 1px solid var(--ryoku-border) !important;
+  padding: 4px 10px !important;
+  gap: 2px !important;
+  box-sizing: border-box !important;
+}
+
+div.editor-toolbar .toolbar-button,
+div.editor-toolbar button.button,
+.note-title-info-group .toolbar-button,
+.note-title-info-group button.button,
+div.joplin-tinymce > div > button.toolbar-button,
+div.joplin-tinymce > div > button.button {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--ryoku-radius-sm) !important;
+  color: var(--ryoku-fg-secondary) !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 2px 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition), color var(--ryoku-transition) !important;
+}
+
+div.editor-toolbar .toolbar-button:not(:disabled):hover,
+div.editor-toolbar button.button:not(:disabled):hover,
+.note-title-info-group .toolbar-button:not(:disabled):hover,
+.note-title-info-group button.button:not(:disabled):hover,
+div.joplin-tinymce > div > button.toolbar-button:not(:disabled):hover,
+div.joplin-tinymce > div > button.button:not(:disabled):hover {
+  background-color: var(--ryoku-elevated) !important;
+  border-color: var(--ryoku-border-strong) !important;
+  color: var(--ryoku-accent-bright) !important;
+}
+
+div.editor-toolbar .toolbar-button i,
+div.editor-toolbar .toolbar-button span,
+.note-title-info-group .toolbar-button i,
+.note-title-info-group .toolbar-button span {
+  color: inherit !important;
+}
+
+div.editor-toolbar .toolbar-button:disabled,
+.note-title-info-group .toolbar-button:disabled {
+  opacity: 0.3 !important;
+  cursor: default !important;
+}
+
+/* Segmented ToggleEditorsButton (Markdown vs Rich Text) */
+div.joplin-tinymce > div {
+  background-color: var(--ryoku-chrome) !important;
+}
+
+button.tox-tbtn {
+  background: transparent !important;
+  border: none !important;
+}
+
+div.editor-toolbar .tox-tbtn > div,
+div.joplin-tinymce > div button.tox-tbtn > div,
+button.tox-tbtn > div {
+  background-color: var(--ryoku-surface) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition) !important;
+}
+
+button.tox-tbtn > div:first-child {
+  border-radius: var(--ryoku-radius-sm) 0 0 var(--ryoku-radius-sm) !important;
+  border-right: none !important;
+}
+
+button.tox-tbtn > div:last-child {
+  border-radius: 0 var(--ryoku-radius-sm) var(--ryoku-radius-sm) 0 !important;
+}
+
+button.tox-tbtn.markdown-active > div:first-child,
+button.tox-tbtn.richText-active > div:last-child,
+div.joplin-tinymce > div button.tox-tbtn.markdown-active > div:first-child,
+div.joplin-tinymce > div button.tox-tbtn.richText-active > div:last-child {
+  background-color: var(--ryoku-accent-fill) !important;
+  border-color: var(--ryoku-accent) !important;
+  opacity: 1 !important;
+}
+
+button.tox-tbtn.markdown-active > div:first-child i,
+button.tox-tbtn.richText-active > div:last-child i {
+  color: var(--ryoku-fg) !important;
+}
+
+/* High-specificity TinyMCE toolbar overrides (beats Joplin's injected #tinyMceStyle) */
+html body div.tox.tox-tinymce,
+html body div.joplin-tinymce div.tox-editor-header,
+html body div.joplin-tinymce div.tox div.tox-toolbar__primary,
+html body div.joplin-tinymce div.tox div.tox-toolbar__overflow,
+html body div.joplin-tinymce div.tox div.tox-toolbar,
+html body div.joplin-tinymce div.tox .tox-toolbar-overlord,
+html body div.joplin-tinymce div.tox-toolbar__group,
+html body div.joplin-tinymce div.tox div.tox-toolbar__group,
+.joplin-tinymce.joplin-tinymce .tox.tox .tox-toolbar__primary.tox-toolbar__primary,
+.joplin-tinymce.joplin-tinymce .tox.tox .tox-toolbar__group.tox-toolbar__group {
+  background: none !important;
+  background-color: var(--ryoku-chrome) !important;
+  border-color: var(--ryoku-border) !important;
+}
+
+div.tox .tox-tbtn {
+  border-radius: var(--ryoku-radius-sm) !important;
+}
+
+div.tox .tox-tbtn:hover {
+  background-color: var(--ryoku-elevated) !important;
+}
+
+div.tox .tox-tbtn svg,
+div.tox .tox-tbtn__select-label {
+  fill: var(--ryoku-fg-secondary) !important;
+  color: var(--ryoku-fg-secondary) !important;
+}
+
+div.tox .tox-tbtn:hover svg,
+div.tox .tox-tbtn:hover svg path,
+div.tox .tox-tbtn--enabled svg,
+div.tox .tox-tbtn--enabled svg path {
+  fill: var(--ryoku-accent-bright) !important;
+}
+
+div.tox .tox-tbtn--enabled {
+  background-color: var(--ryoku-accent-fill) !important;
+}
+
+div.tox .tox-menu,
+div.tox .tox-collection--list,
+div.tox .tox-dialog {
+  background-color: var(--ryoku-chrome) !important;
+  border: 1px solid var(--ryoku-border-strong) !important;
+  border-radius: var(--ryoku-radius-lg) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+div.tox .tox-collection__item--active {
+  background-color: var(--ryoku-active) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+/* ── CodeMirror 6 (Joplin 3.8 Default Markdown Editor) ── */
+.cm-editor {
+  background-color: var(--ryoku-frame) !important;
+  color: var(--ryoku-fg) !important;
+  font-family: var(--ryoku-mono) !important;
+}
+
+.cm-editor .cm-scroller {
+  font-family: var(--ryoku-mono) !important;
+  line-height: 1.65 !important;
+}
+
+.cm-editor .cm-gutters {
+  background-color: var(--ryoku-frame) !important;
+  color: var(--ryoku-fg-muted) !important;
+  border-right: 1px solid var(--ryoku-border) !important;
+}
+
+.cm-editor .cm-activeLine {
+  background-color: rgba(176, 124, 198, 0.06) !important;
+}
+
+.cm-editor .cm-activeLineGutter {
+  background-color: var(--ryoku-chrome) !important;
+  color: var(--ryoku-accent) !important;
+}
+
+.cm-editor .cm-cursor,
+.cm-editor .cm-dropCursor {
+  border-left: 2px solid var(--ryoku-accent-bright) !important;
+}
+
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused .cm-selectionBackground,
+.cm-editor ::selection {
+  background-color: rgba(176, 124, 198, 0.28) !important;
+}
+
+.cm-editor .cm-selectionMatch {
+  background-color: rgba(176, 124, 198, 0.18) !important;
+  border-radius: 3px !important;
+}
+
+.cm-editor .cm-searchMatch {
+  background-color: var(--ryoku-accent-fill) !important;
+  outline: 1px solid var(--ryoku-accent) !important;
+  border-radius: 3px !important;
+}
+
+/* CodeMirror 6 floating search/replace panel & tooltips */
+.cm-editor .cm-panels {
+  background-color: var(--ryoku-chrome) !important;
+  color: var(--ryoku-fg) !important;
+  border-color: var(--ryoku-border) !important;
+}
+
+.cm-editor .cm-panel.cm-search input,
+.cm-editor .cm-panel.cm-search button {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-fg) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius-sm) !important;
+}
+
+.cm-editor .cm-panel.cm-search input:focus {
+  border-color: var(--ryoku-accent) !important;
+  outline: none !important;
+}
+
+.cm-editor .cm-panel.cm-search button:hover {
+  background-color: var(--ryoku-elevated) !important;
+  border-color: var(--ryoku-border-strong) !important;
+}
+
+.cm-editor .cm-tooltip {
+  background-color: var(--ryoku-chrome) !important;
+  border: 1px solid var(--ryoku-border-strong) !important;
+  border-radius: var(--ryoku-radius) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* CodeMirror 5 fallback */
+.CodeMirror {
+  background-color: var(--ryoku-frame) !important;
+  color: var(--ryoku-fg) !important;
+  font-family: var(--ryoku-mono) !important;
+}
+
+.CodeMirror-gutters {
+  background-color: var(--ryoku-chrome) !important;
+  border-right: 1px solid var(--ryoku-border) !important;
+}
+
+.CodeMirror-cursor {
+  border-left: 2px solid var(--ryoku-accent-bright) !important;
+}
+
+.CodeMirror-selected {
+  background: rgba(176, 124, 198, 0.26) !important;
+}
+
+/* ── Tag Bar & Editor Status Bar ── */
+.tag-bar,
+div.tag-list {
+  background-color: var(--ryoku-chrome) !important;
+  border-top: 1px solid var(--ryoku-border) !important;
+}
+
+.tag-bar button,
+.tag-list span,
+.tag-bar span.tag-label,
+.tag-list span.tag-label {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-fg-secondary) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: 999px !important;
+  padding: 2px 10px !important;
+  font-size: 11.5px !important;
+  transition: background-color var(--ryoku-transition), border-color var(--ryoku-transition), color var(--ryoku-transition) !important;
+}
+
+.tag-bar button:hover,
+.tag-list span:hover,
+.tag-bar span.tag-label:hover,
+.tag-list span.tag-label:hover {
+  background-color: var(--ryoku-active) !important;
+  border-color: var(--ryoku-accent) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+.editor-status-bar {
+  background-color: var(--ryoku-chrome) !important;
+  border-top: 1px solid var(--ryoku-border) !important;
+  color: var(--ryoku-fg-muted) !important;
+  font-size: 11.5px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+ * 4. SETTINGS, CHAT PANEL, DIALOGS, DROPDOWNS & BANNERS
+ * ══════════════════════════════════════════════════════════════ */
+/* Settings screen */
+.settings-sidebar {
+  background-color: var(--ryoku-chrome) !important;
+  border-right: 1px solid var(--ryoku-border) !important;
+}
+
+.settings-sidebar > .tablist > .item {
+  border-radius: var(--ryoku-radius) !important;
+  margin: 1px 6px !important;
+  width: calc(100% - 12px) !important;
+  color: var(--ryoku-fg-secondary) !important;
+}
+
+.settings-sidebar > .tablist > .item.selected {
+  background-color: var(--ryoku-active) !important;
+  color: var(--ryoku-fg) !important;
+  border-left: 3px solid var(--ryoku-accent) !important;
+}
+
+.settings-sidebar > .tablist > .item:hover:not(.selected):not(.disabled) {
+  background-color: var(--ryoku-surface) !important;
+}
+
+.config-screen-content-wrapper {
+  background-color: var(--ryoku-frame) !important;
+}
+
+/* Modal Dialogs & GotoAnything (Ctrl+P) */
+.dialog-modal-layer > .content {
+  background-color: var(--ryoku-chrome) !important;
+  color: var(--ryoku-fg) !important;
+  border: 1px solid var(--ryoku-border-strong) !important;
+  border-radius: var(--ryoku-radius-lg) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62) !important;
+}
+
+.dialog-modal-layer::backdrop {
+  background-color: rgba(5, 5, 8, 0.68) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* Form controls, dropdowns & comboboxes */
+.dropdown-control,
+.text-input,
+.dialog-modal-layer input[type="text"],
+.dialog-modal-layer input[type="password"],
+.dialog-modal-layer select {
+  background-color: var(--ryoku-surface) !important;
+  color: var(--ryoku-fg) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius) !important;
+}
+
+.dropdown-control:focus,
+.text-input:focus,
+.dialog-modal-layer input:focus,
+.dialog-modal-layer select:focus {
+  border-color: var(--ryoku-accent) !important;
+  box-shadow: 0 0 0 2px var(--ryoku-accent-soft) !important;
+  outline: none !important;
+}
+
+/* AI Chat Panel (Joplin 3.8+) */
+.chat-panel {
+  background-color: var(--ryoku-chrome) !important;
+  border-left: 1px solid var(--ryoku-border) !important;
+}
+
+.chat-panel > .composer > .input-wrapper {
+  background-color: var(--ryoku-surface) !important;
+  border: 1px solid var(--ryoku-border) !important;
+  border-radius: var(--ryoku-radius) !important;
+}
+
+.chat-panel > .composer > .input-wrapper:focus-within {
+  border-color: var(--ryoku-accent) !important;
+  box-shadow: 0 0 0 2px var(--ryoku-accent-soft) !important;
+}
+
+.chat-panel > .composer > .input-wrapper > .send {
+  background-color: var(--ryoku-accent-btn) !important;
+  border-radius: var(--ryoku-radius-sm) !important;
+}
+
+.chat-panel > .composer > .input-wrapper > .send:hover:not(:disabled) {
+  background-color: var(--ryoku-accent-btn-hover) !important;
+}
+
+/* Notifications & Banners */
+.popup-notification-item {
+  background-color: var(--ryoku-surface) !important;
+  border: 1px solid var(--ryoku-border-strong) !important;
+  border-radius: var(--ryoku-radius) !important;
+  color: var(--ryoku-fg) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+ * 5. SCROLLBARS
+ * ══════════════════════════════════════════════════════════════ */
+._scrollbar2,
+.sidebar._scrollbar2 {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(168, 159, 182, 0.22) transparent !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 159, 182, 0.22) !important;
+  border-radius: 999px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 124, 198, 0.5) !important;
+}

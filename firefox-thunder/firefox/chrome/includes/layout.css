@@ -1,0 +1,102 @@
+/* =====================================================================
+   Global Layout, Window Frame & Rounded Viewport (ShyFox + Cascade)
+   ===================================================================== */
+
+:root {
+  --toolbarbutton-border-radius: var(--uc-radius) !important;
+  --tab-border-radius: var(--uc-radius) !important;
+  --arrowpanel-border-radius: var(--uc-radius-lg) !important;
+  --panel-border-radius: var(--uc-radius-lg) !important;
+}
+
+/* Crisp typography across Firefox chrome */
+:root,
+#navigator-toolbox,
+#sidebar-main,
+#sidebar-box,
+menupopup,
+panel {
+  font-family: "Google Sans", "Adwaita Sans", "Inter", system-ui, sans-serif !important;
+}
+
+/* Sway tiling WM: remove redundant window buttons & spacers */
+.titlebar-buttonbox-container,
+.titlebar-spacer {
+  display: none !important;
+}
+
+/* Clean seamless chrome frame without harsh GTK shadows/borders */
+#main-window,
+#navigator-toolbox,
+#toolbar-menubar,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#sidebar-main,
+#sidebar-box,
+#browser {
+  background-color: var(--uc-bg-frame) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Hide empty horizontal TabsToolbar cleanly when Vertical Tabs are enabled */
+:root[sidebar-vertical-tabs="true"] #TabsToolbar {
+  visibility: collapse !important;
+  min-height: 0 !important;
+  height: 0 !important;
+}
+
+/* Subtle bookmarks bar when visible */
+#PersonalToolbar {
+  padding: 2px 10px 6px !important;
+  background-color: var(--uc-bg-frame) !important;
+}
+
+#PersonalToolbar .bookmark-item {
+  border-radius: var(--uc-radius) !important;
+  padding: 3px 8px !important;
+  color: var(--uc-fg-secondary) !important;
+  transition: background-color var(--uc-transition), color var(--uc-transition) !important;
+}
+
+#PersonalToolbar .bookmark-item:hover {
+  background-color: var(--uc-bg-elevated) !important;
+  color: var(--uc-fg-primary) !important;
+}
+
+/* ShyFox/Zen-inspired rounded web content container */
+:root:not([inFullscreen]) #tabbrowser-tabbox {
+  margin: 0 6px 6px 0 !important;
+  border-radius: var(--uc-radius-lg) !important;
+  border: 1px solid var(--uc-border-subtle) !important;
+  overflow: hidden !important;
+  background-color: var(--uc-bg-chrome) !important;
+}
+
+:root:not([inFullscreen]) #tabbrowser-tabpanels,
+:root:not([inFullscreen]) .browserContainer,
+:root:not([inFullscreen]) .browserStack,
+:root:not([inFullscreen]) .browserStack > browser {
+  border-radius: calc(var(--uc-radius-lg) - 1px) !important;
+  overflow: hidden !important;
+}
+
+/* In fullscreen, give 100% edge-to-edge canvas */
+:root[inFullscreen] #tabbrowser-tabbox {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Quiet sidebar splitter */
+.sidebar-splitter {
+  width: 4px !important;
+  min-width: 4px !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.sidebar-splitter:hover {
+  background: color-mix(in srgb, var(--uc-accent) 35%, transparent) !important;
+}

@@ -1,0 +1,138 @@
+/* =====================================================================
+   Native Vertical Tabs & Sidebar Styling for Firefox 161
+   Clean elevated active pill, lavender accent indicator, hover close
+   ===================================================================== */
+
+#sidebar-main {
+  background-color: var(--uc-bg-frame) !important;
+  padding-inline: 4px !important;
+  padding-bottom: 6px !important;
+}
+
+#sidebar-box {
+  background-color: var(--uc-bg-chrome) !important;
+  border: 1px solid var(--uc-border-subtle) !important;
+  border-radius: var(--uc-radius-lg) !important;
+  margin: 0 4px 6px 6px !important;
+  overflow: hidden !important;
+}
+
+#sidebar-header {
+  background-color: var(--uc-bg-chrome) !important;
+  border-bottom: 1px solid var(--uc-border-subtle) !important;
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* Vertical & horizontal tab pills */
+.tabbrowser-tab {
+  margin-block: 1px !important;
+}
+
+.tabbrowser-tab > .tab-stack > .tab-background {
+  border-radius: var(--uc-radius) !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  transition:
+    background-color var(--uc-transition),
+    border-color var(--uc-transition) !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) > .tab-stack > .tab-background {
+  background-color: var(--uc-bg-surface) !important;
+  border-color: var(--uc-border-subtle) !important;
+}
+
+.tabbrowser-tab[selected] > .tab-stack > .tab-background {
+  background-color: var(--uc-bg-active) !important;
+  border: 1px solid var(--uc-border-strong) !important;
+  outline: none !important;
+}
+
+/* Subtle accent bar on active vertical tab */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--uc-accent);
+}
+
+/* Tab typography */
+.tab-label {
+  font-size: 12.5px !important;
+  color: var(--uc-fg-secondary) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab:hover .tab-label {
+  color: var(--uc-fg-primary) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  font-weight: 500 !important;
+}
+
+/* Hide tab close button until hover (Cascade minimalism, still mouse-friendly) */
+.tabbrowser-tab:not([pinned]) .tab-close-button {
+  opacity: 0 !important;
+  border-radius: 6px !important;
+  transition: opacity var(--uc-transition), background-color var(--uc-transition) !important;
+}
+
+.tabbrowser-tab:not([pinned]):hover .tab-close-button,
+.tabbrowser-tab:not([pinned])[selected]:hover .tab-close-button {
+  opacity: 0.85 !important;
+}
+
+.tabbrowser-tab .tab-close-button:hover {
+  opacity: 1 !important;
+  background-color: var(--uc-bg-accent-fill) !important;
+}
+
+/* Hide secondary audio text ("PLAYING") — keep crisp speaker icon */
+.tab-secondary-label {
+  display: none !important;
+}
+
+/* Multi-selected tabs */
+.tabbrowser-tab[multiselected] > .tab-stack > .tab-background {
+  border-color: var(--uc-accent) !important;
+}
+
+/* Container indicator glow (Cascade-inspired) */
+.tab-context-line {
+  box-shadow: 0 0 8px 0 var(--identity-tab-color) !important;
+}
+
+/* Tab groups: clean rounded pills */
+.tab-group-label-container > .tab-group-label {
+  outline: none !important;
+  border-radius: var(--uc-radius) !important;
+  padding-inline: 8px !important;
+  font-weight: 500 !important;
+}
+
+/* Vertical new-tab button: clean & subtle */
+#vertical-tabs-newtab-button,
+#tabs-newtab-button {
+  border-radius: var(--uc-radius) !important;
+  color: var(--uc-fg-secondary) !important;
+  transition: background-color var(--uc-transition), color var(--uc-transition) !important;
+}
+
+#vertical-tabs-newtab-button:hover,
+#tabs-newtab-button:hover {
+  background-color: var(--uc-bg-elevated) !important;
+  color: var(--uc-fg-primary) !important;
+}
+
+/* Sidebar bottom tools strip */
+.tools-and-extensions {
+  border-top: 1px solid var(--uc-border-subtle) !important;
+  padding-top: 4px !important;
+}
